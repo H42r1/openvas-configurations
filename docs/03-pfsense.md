@@ -1,4 +1,4 @@
-# 02. Pare-feu pfSense
+# 03. Pare-feu pfSense
 
 Le présent fichier décrit la configuration de FW-PFSENSE. La machine relie les quatre zones du laboratoire et filtre tout le trafic entre elles. Les machines virtuelles et les réseaux VirtualBox sont décrits dans [[01-virtualbox.md]].
 
@@ -41,7 +41,7 @@ Démarrer FW-PFSENSE sur l'image d'installation, puis suivre les écrans suivant
 | Select WAN Interface | `em0` |
 | Configure WAN Interface | *Interface Mode* `DHCP (Client)` |
 | Select LAN Interface | `em1` |
-| Configure LAN Interface | adresse `192.168.1.1/24`, serveur DHCP désactivé |
+| Configure LAN Interface | adresse `192.168.1.1/24`, valeur par défaut |
 | Confirm Network Configuration | *Continue* |
 | Ineligible Device | *Install CE* |
 | File System and Partition | `ZFS` et `GPT`, valeurs par défaut |
@@ -49,15 +49,35 @@ Démarrer FW-PFSENSE sur l'image d'installation, puis suivre les écrans suivant
 | Version Selection | *Current Stable Version* |
 | Finish Up | *Reboot* |
 
-Retirer l'image d'installation avant le redémarrage, dans *Configuration > Stockage* de la machine. La documentation de Netgate détaille chaque écran (*Installation Walkthrough*, https://docs.netgate.com/pfsense/en/latest/install/install-walkthrough.html).
+Retirer l'image d'installation avant le redémarrage, dans *Configuration > Stockage* de la machine.
+
+### Ressources
+
+- [Installation Walkthrough](https://docs.netgate.com/pfsense/en/latest/install/install-walkthrough.html), documentation officielle de Netgate. Détail de chaque écran du Netgate Installer.
+- [Comment installer Pfsense dans VirtualBox pour créer un lab virtuel ?](https://www.it-connect.fr/comment-installer-pfsense-dans-virtualbox-pour-creer-un-lab-virtuel/), IT-Connect (Florian Burnel). Création de la machine pfSense, de ses cartes WAN et LAN, puis installation. Le tutoriel date de 2022, avant l'arrivée du Netgate Installer, et place le WAN en accès par pont, alors que le laboratoire utilise le mode NAT.
+
+| Vidéo | Langue | Contenu |
+| ----- | ------ | ------- |
+| [Install pfSense Firewall and Router in VirtualBox](https://www.youtube.com/watch?v=mNtr5wAIlsk) | anglais | Création et installation de la machine pfSense |
+
+## Premier accès à l'interface web
+
+À l'installation, pfSense ne crée qu'un seul réseau local, le LAN, sur l'adaptateur 2 (`em1`, réseau interne `LAN-Serveurs`). L'interface web n'est d'abord accessible que depuis ce réseau, grâce à la règle anti-verrouillage. Le premier accès se fait donc depuis CLIENT-DEBIAN ([[02-client-debian.md]]), branché provisoirement sur ce réseau.
+
+1. Dans VirtualBox, passer une carte de CLIENT-DEBIAN en *Réseau interne* `LAN-Serveurs`.
+2. Sur CLIENT-DEBIAN, obtenir une adresse de 192.168.1.0/24, par le serveur DHCP du LAN s'il est actif, ou en fixant une adresse libre comme 192.168.1.50/24 avec 192.168.1.1 comme passerelle.
+3. Ouvrir https://192.168.1.1 dans un navigateur et se connecter avec les identifiants par défaut de pfSense, indiqués dans la documentation de Netgate.
+4. Suivre l'assistant de configuration (*Setup Wizard*) et remplacer le mot de passe par défaut.
+
+La suite de la configuration se fait depuis cette interface web. Une fois les règles de `LANSecurite` en place, remettre la carte de CLIENT-DEBIAN sur `VLAN-Securite` avec son adresse 192.168.4.11/24. L'interface web s'administre ensuite à l'adresse https://192.168.4.1 (règle 1 de `LANSecurite`).
 
 ## Affectation des interfaces
 
-Après le redémarrage, la console de pfSense affiche un menu numéroté. L'installateur a déjà affecté `em0` au WAN et `em1` au LAN.
+L'installateur a affecté `em0` au WAN et `em1` au LAN. Les trois autres cartes s'ajoutent dans *Interfaces > Interface Assignments*, en choisissant chaque port dans *Available network ports* puis en cliquant sur *Add*. Chaque interface se configure ensuite dans sa propre page (*Interfaces > nom de l'interface*).
 
-1. Choisir l'option `1) Assign Interfaces`. Garder `em0` pour le WAN et `em1` pour le LAN, puis affecter `em2`, `em3` et `em4` aux interfaces optionnelles OPT1, OPT2 et OPT3.
-2. Choisir l'option `2) Set interface(s) IP address` et donner à chaque interface optionnelle son adresse statique, sans serveur DHCP pour l'instant.
-3. Dans l'interface web, renommer chaque interface dans sa page de configuration (*Interfaces > nom de l'interface*, champ *Description*) et vérifier que *Enable interface* est coché.
+1. Cocher *Enable interface*.
+2. Saisir le nom de l'interface dans le champ *Description*. Le LAN d'origine devient ainsi `LANServeurs`.
+3. Choisir *Static IPv4* et saisir l'adresse de pfSense dans la zone.
 
 | Nom dans pfSense  | Interface | Configuration IPv4 | Adresse de pfSense |
 | ----------------- | --------- | ------------------ | ------------------ |
@@ -67,22 +87,9 @@ Après le redémarrage, la console de pfSense affiche un menu numéroté. L'inst
 | `DMZ`             | `em3`     | Statique           | 192.168.3.1/24     |
 | `LANSecurite`     | `em4`     | Statique           | 192.168.4.1/24     |
 
-`LANServeurs` correspond au LAN d'origine de pfSense. Il hérite donc de la règle anti-verrouillage (*Anti-Lockout Rule*), qui autorise l'accès à l'interface web depuis ce réseau.
+`LANServeurs` correspond au LAN d'origine de pfSense. Il garde donc la règle anti-verrouillage (*Anti-Lockout Rule*), qui autorise l'accès à l'interface web depuis ce réseau.
 
-![01-affectation-interfaces](../images/02-pfsense/01-affectation-interfaces.png)
-
-## Premier accès à l'interface web
-
-Sur les interfaces optionnelles, pfSense bloque tout tant qu'aucune règle n'existe. Seul `LANServeurs` permet donc d'atteindre l'interface web au départ, grâce à la règle anti-verrouillage. Les serveurs de cette zone n'ayant pas d'interface graphique, CLIENT-DEBIAN y est branché provisoirement.
-
-1. Dans VirtualBox, passer l'adaptateur 1 de CLIENT-DEBIAN sur le réseau interne `LAN-Serveurs`.
-2. Sur CLIENT-DEBIAN, prendre provisoirement une adresse libre de cette zone, par exemple 192.168.1.50/24, avec 192.168.1.1 comme passerelle.
-3. Ouvrir https://192.168.1.1 dans un navigateur et se connecter avec les identifiants par défaut de pfSense, indiqués dans la documentation de Netgate.
-4. Suivre l'assistant de configuration (*Setup Wizard*) et remplacer le mot de passe par défaut.
-5. Créer les alias, puis les règles de `LANSecurite` décrites plus bas.
-6. Remettre l'adaptateur de CLIENT-DEBIAN sur `VLAN-Securite` et son adresse 192.168.4.11/24.
-
-L'interface web s'administre ensuite depuis CLIENT-DEBIAN, à l'adresse https://192.168.4.1 (règle 1 de `LANSecurite`).
+![01-affectation-interfaces](../images/03-pfsense/01-affectation-interfaces.png)
 
 ## Alias
 
@@ -100,7 +107,7 @@ Onglet *IP*, type *Host(s)*.
 | `SRV_OPENVAS`   | 192.168.4.10 | Scanner de vulnérabilités (LAN Sécurité)  |
 | `SRV_WEB`       | 192.168.3.10 | Serveur web public (DMZ)                  |
 
-![02-alias-ip](../images/02-pfsense/02-alias-ip.png)
+![02-alias-ip](../images/03-pfsense/02-alias-ip.png)
 
 ### Ports
 
@@ -111,7 +118,7 @@ Onglet *Ports*, type *Port(s)*.
 | `Ports_Mails` | 25, 143 | SMTP / IMAP  |
 | `Ports_Web`   | 80, 443 | HTTP / HTTPS |
 
-![03-alias-ports](../images/02-pfsense/03-alias-ports.png)
+![03-alias-ports](../images/03-pfsense/03-alias-ports.png)
 
 ## Règles de filtrage
 
@@ -138,7 +145,7 @@ Sauf mention contraire, le port source vaut *any*.
 
 Les règles 3 à 5, regroupées sous le séparateur *Règles de maintenance*, servent aux mises à jour des serveurs.
 
-![04-regles-lanserveurs](../images/02-pfsense/04-regles-lanserveurs.png)
+![04-regles-lanserveurs](../images/03-pfsense/04-regles-lanserveurs.png)
 
 ### LANUtilisateurs
 
@@ -152,7 +159,7 @@ Les règles 3 à 5, regroupées sous le séparateur *Règles de maintenance*, se
 | 6  | Pass   | TCP       | LANUtilisateurs subnets | `SRV_MAIL`              | `Ports_Mails` | Messagerie (SMTP / IMAP)     |
 | 7  | Pass   | TCP       | LANUtilisateurs subnets | `SRV_MAIL`              | `Ports_Web`   | Webmail Roundcube            |
 
-![05-regles-lanutilisateurs](../images/02-pfsense/05-regles-lanutilisateurs.png)
+![05-regles-lanutilisateurs](../images/03-pfsense/05-regles-lanutilisateurs.png)
 
 ### DMZ
 
@@ -164,7 +171,7 @@ Les règles 3 à 5, regroupées sous le séparateur *Règles de maintenance*, se
 
 La DMZ ne peut joindre aucune autre zone du laboratoire.
 
-![06-regles-dmz](../images/02-pfsense/06-regles-dmz.png)
+![06-regles-dmz](../images/03-pfsense/06-regles-dmz.png)
 
 ### LANSecurite
 
@@ -183,7 +190,7 @@ La DMZ ne peut joindre aucune autre zone du laboratoire.
 
 Les règles 8 à 10 donnent au scanner un accès complet aux trois zones analysées. Le pare-feu ne filtre donc pas les tests d'OpenVAS, et les résultats reflètent les services réellement exposés par chaque machine. CLIENT-DEBIAN joint l'interface web d'OpenVAS sans passer par pfSense, puisque les deux machines partagent la même zone.
 
-![07-regles-lansecurite](../images/02-pfsense/07-regles-lansecurite.png)
+![07-regles-lansecurite](../images/03-pfsense/07-regles-lansecurite.png)
 
 ### WAN
 
@@ -201,23 +208,13 @@ Seule la zone des utilisateurs reçoit ses adresses par DHCP. Les serveurs et le
 | Enable               | coché                           |
 | Deny Unknown Clients | Allow all clients               |
 | Subnet               | 192.168.2.0/24                  |
-| Address Pool Range   | 192.168.2.100 à 192.168.2.200   |
+| Address Pool Range   | plage libre du sous-réseau      |
+
+La plage ne doit pas contenir 192.168.2.1, l'adresse de pfSense sur cette interface. Une plage comme 192.168.2.100 à 192.168.2.200 convient. WS-AGENT y reçoit une adresse dynamique.
 
 pfSense signale que le moteur ISC DHCP est en fin de vie et sera retiré d'une version future. Le moteur se change dans *System > Advanced > Networking*.
 
-![08-dhcp-lanutilisateurs](../images/02-pfsense/08-dhcp-lanutilisateurs.png)
-
-### Réservation de WS-AGENT
-
-WS-AGENT reçoit toujours l'adresse 192.168.2.10, en dehors de la plage dynamique. La réservation se crée en bas de la même page, dans *DHCP Static Mappings for this Interface*, avec le bouton *Add*.
-
-| Paramètre   | Valeur                     |
-| ----------- | -------------------------- |
-| MAC Address | adresse MAC de WS-AGENT    |
-| IP Address  | 192.168.2.10               |
-| Hostname    | `WS-AGENT`                 |
-
-L'adresse MAC se lit dans *Configuration > Réseau > Avancé* de la machine dans VirtualBox. Elle diffère d'une installation à l'autre.
+![08-dhcp-lanutilisateurs](../images/03-pfsense/08-dhcp-lanutilisateurs.png)
 
 ## Synthèse des flux
 
@@ -232,4 +229,4 @@ Le trafic entre deux machines d'une même zone ne traverse pas pfSense, d'où la
 
 ## Suite
 
-[[03-srv-web]] - installation de SRV-WEB et de ses services.
+[[04-srv-web.md]] - installation de SRV-WEB et de ses services.

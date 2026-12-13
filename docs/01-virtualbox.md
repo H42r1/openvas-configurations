@@ -29,11 +29,11 @@ Le nom `VLAN-Securite` reprend la terminologie de l'architecture cible. Dans Vir
 
 | Machine       | Système                 | Mémoire  | Processeurs | Disque | Réseau                                        | Adresse IP                      |
 | ------------- | ----------------------- | -------- | ----------- | ------ | --------------------------------------------- | ------------------------------- |
-| FW-PFSENSE    | pfSense CE 2.8.1        | 1 024 Mo | 1           | 5 Go   | 5 cartes, voir [[02-pfsense.md]] | une par zone                    |
+| FW-PFSENSE    | pfSense CE 2.8.1        | 1 024 Mo | 1           | 5 Go   | 5 cartes, voir [[03-pfsense.md]] | une par zone                    |
 | SRV-WEB       | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `DMZ`                                         | 192.168.3.10                    |
 | SRV-MAIL      | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `LAN-Serveurs`                                | 192.168.1.20                    |
 | SRV-FICHIERS  | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `LAN-Serveurs`                                | 192.168.1.30                    |
-| WS-AGENT      | Windows 10              | 2 048 Mo | 1           | 60 Go  | `LAN-Utilisateurs`                            | 192.168.2.10 (réservation DHCP) |
+| WS-AGENT      | Windows 10              | 2 048 Mo | 1           | 60 Go  | `LAN-Utilisateurs`                            | DHCP (192.168.2.0/24)           |
 | SRV-OPENVAS   | Ubuntu Server 22.04 LTS | 4 096 Mo | 3           | 90 Go  | `VLAN-Securite`                               | 192.168.4.10                    |
 | CLIENT-DEBIAN | Debian 12               | 1 024 Mo | 1           | 20 Go  | `VLAN-Securite`                               | 192.168.4.11                    |
 
@@ -53,17 +53,15 @@ Les machines se créent à la main, depuis l'interface de VirtualBox. Les ressou
 ### Tutoriels écrits
 
 - [Comprendre les différents types de réseaux VirtualBox : le guide complet](https://www.it-connect.fr/comprendre-les-differents-types-de-reseaux-virtualbox/), IT-Connect (Florian Burnel). Différences entre NAT, accès par pont, réseau interne et réseau privé hôte.
-- [Comment installer Pfsense dans VirtualBox pour créer un lab virtuel ?](https://www.it-connect.fr/comment-installer-pfsense-dans-virtualbox-pour-creer-un-lab-virtuel/), IT-Connect (Florian Burnel). Création de la machine pfSense et de ses cartes WAN et LAN. Le tutoriel place le WAN en accès par pont, alors que le laboratoire utilise le mode NAT.
 
 ### Vidéos
 
 | Vidéo                                                                                                                          | Langue   | Contenu                                                                       |
 | ------------------------------------------------------------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------- |
-| [[2024] Comment Installer VirtualBox (7.0.20)](https://www.youtube.com/watch?v=nnZsSd0fnRY)                                    | français | Installation de VirtualBox sous Windows et Linux, puis création d'une machine |
+| [\[2024\] Comment Installer VirtualBox (7.0.20)](https://www.youtube.com/watch?v=nnZsSd0fnRY)                                    | français | Installation de VirtualBox sous Windows et Linux, puis création d'une machine |
 | [Créer une VM VirtualBox facilement](https://www.youtube.com/watch?v=c-tR90SK_UA)                                              | français | Création d'une machine pas à pas                                              |
 | [Virtualbox : 5 moyens de créer un réseau](https://www.youtube.com/watch?v=YfScamescfc)                                        | français | Modes réseau de VirtualBox                                                    |
 | [Réseau virtuel sur VirtualBox avec serveur Linux, machines Ubuntu et Windows 10](https://www.youtube.com/watch?v=E8yfwGhj1mA) | français | Mise en réseau de machines Linux et Windows                                   |
-| [Install pfSense Firewall and Router in VirtualBox](https://www.youtube.com/watch?v=mNtr5wAIlsk)                               | anglais  | Création et installation de la machine pfSense                                |
 
 Certaines vidéos utilisent une version antérieure de VirtualBox. L'interface change légèrement, mais les étapes restent les mêmes.
 
@@ -78,7 +76,7 @@ Pour chaque machine du tableau, l'assistant *Nouvelle* demande le nom, l'image d
 
 ### Cartes réseau
 
-Après la création, ouvrir *Configuration > Réseau* et régler l'adaptateur 1 de chaque machine. Les cartes supplémentaires de FW-PFSENSE sont décrites dans [[02-pfsense.md]].
+Après la création, ouvrir *Configuration > Réseau* et régler l'adaptateur 1 de chaque machine. Les cartes supplémentaires de FW-PFSENSE sont décrites dans [[03-pfsense.md]].
 
 | Paramètre                | Valeur                                                      |
 | ------------------------ | ----------------------------------------------------------- |
@@ -91,4 +89,4 @@ Le nom du réseau interne doit être identique, à la lettre près, sur toutes l
 
 ## Suite
 
-[[02-pfsense.md]] - installation de pfSense, affectation des interfaces, alias et règles de filtrage.
+[[02-client-debian.md]] - installation du poste d'administration CLIENT-DEBIAN.
