@@ -216,6 +216,17 @@ pfSense signale que le moteur ISC DHCP est en fin de vie et sera retiré d'une v
 
 ![08-dhcp-lanutilisateurs](../images/03-pfsense/08-dhcp-lanutilisateurs.png)
 
+## Accès SSH pour OpenVAS
+
+OpenVAS analyse pfSense avec un scan authentifié par SSH, sous le compte `svc-openvas` (voir [[08-openvas.md]]). Deux réglages sont nécessaires dans pfSense.
+
+1. Activer le serveur SSH dans *System > Advanced > Admin Access*, section *Secure Shell*.
+2. Créer l'utilisateur `svc-openvas` dans *System > User Manager*, avec le privilège *User - System: Shell account access*, qui autorise la connexion SSH.
+
+Une vidéo explicative montre la démarche (https://youtu.be/oakOE2iDkhU).
+
+La règle 3 de `LANSecurite` autorise SRV-OPENVAS à joindre pfSense sur tous les ports, dont le port 22.
+
 ## Synthèse des flux
 
 | Source \ Destination | LAN Serveurs | LAN Utilisateurs | DMZ | LAN Sécurité | pfSense | Internet |

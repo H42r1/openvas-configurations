@@ -18,7 +18,7 @@ Le présent fichier décrit l'installation de WS-AGENT, le poste Windows de la z
 
 Installer Windows 10 avec un compte local. Aucune configuration réseau n'est nécessaire, puisque le poste reçoit son adresse du serveur DHCP de pfSense, décrit dans [[03-pfsense.md]].
 
-L'adresse n'étant pas réservée, elle peut changer. Relever l'adresse obtenue dans PowerShell avant chaque scan, pour l'indiquer comme cible dans OpenVAS.
+L'adresse n'étant pas réservée, elle peut changer. OpenVAS analyse donc tout le sous-réseau 192.168.2.0/24, comme décrit dans [[08-openvas.md]]. La commande suivante affiche l'adresse obtenue.
 
 ```powershell
 ipconfig
