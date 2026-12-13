@@ -19,7 +19,7 @@ Le présent fichier décrit l'installation de SRV-FICHIERS, le serveur de fichie
 
 ## Installation d'Ubuntu Server
 
-Installer Ubuntu Server 22.04 LTS avec les options par défaut. À l'écran *SSH Setup*, cocher *Install OpenSSH server*, pour administrer la machine depuis CLIENT-DEBIAN (règle 5 de `LANSecurite` dans [[03-pfsense.md]]).
+Installer Ubuntu Server 22.04 LTS avec les options par défaut. À l'écran *SSH Setup*, cocher *Install OpenSSH server*, pour administrer la machine depuis CLIENT-DEBIAN (règle 5 de `LANSecurite` dans [03-pfsense.md](03-pfsense.md)).
 
 ## Configuration réseau
 
@@ -133,4 +133,4 @@ Depuis le reste du laboratoire, pfSense limite l'accès au partage. Les postes d
 
 ## Suite
 
-[[07-ws-agent.md]] - installation et préparation du poste Windows WS-AGENT.
+[07-ws-agent.md](07-ws-agent.md) - installation et préparation du poste Windows WS-AGENT.

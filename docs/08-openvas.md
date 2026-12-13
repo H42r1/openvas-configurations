@@ -46,9 +46,9 @@ network:
           - 192.168.4.1
 ```
 
-Le nom `enp0s3` correspond à une carte branchée sur l'adaptateur 1, comme décrit dans [[01-virtualbox.md]]. Dans le laboratoire, SRV-OPENVAS utilise l'adaptateur 2, d'où le nom `enp0s8` et le fichier `60-enp0s8.yaml`. La commande `ip link` affiche le nom réel de l'interface.
+Le nom `enp0s3` correspond à une carte branchée sur l'adaptateur 1, comme décrit dans [01-virtualbox.md](01-virtualbox.md). Dans le laboratoire, SRV-OPENVAS utilise l'adaptateur 2, d'où le nom `enp0s8` et le fichier `60-enp0s8.yaml`. La commande `ip link` affiche le nom réel de l'interface.
 
-Le serveur DNS est pfSense, seule destination DNS autorisée pour la zone de sécurité (règle 2 de `LANSecurite` dans [[03-pfsense.md]]).
+Le serveur DNS est pfSense, seule destination DNS autorisée pour la zone de sécurité (règle 2 de `LANSecurite` dans [03-pfsense.md](03-pfsense.md)).
 
 ```bash
 sudo chmod 600 /etc/netplan/60-enp0s3.yaml
@@ -58,15 +58,44 @@ sudo netplan apply
 
 ## Installation de Greenbone Community Edition
 
-L'installation suit le guide officiel *Greenbone Community Containers* (https://greenbone.github.io/docs/latest/22.4/container/). Les services de Greenbone y tournent ch| Machine       | Système                 | Mémoire  | Processeurs | Disque | Réseau                           | Adresse IP            |
-| ------------- | ----------------------- | -------- | ----------- | ------ | -------------------------------- | --------------------- |
-| FW-PFSENSE    | pfSense CE 2.8.1        | 1 024 Mo | 1           | 5 Go   | 5 cartes, voir [[03-pfsense.md]] | une par zone          |
-| SRV-WEB       | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `DMZ`                            | 192.168.3.10          |
-| SRV-MAIL      | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `LAN-Serveurs`                   | 192.168.1.20          |
-| SRV-FICHIERS  | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `LAN-Serveurs`                   | 192.168.1.30          |
-| WS-AGENT      | Windows 10              | 2 048 Mo | 1           | 60 Go  | `LAN-Utilisateurs`               | DHCP (192.168.2.0/24) |
-| SRV-OPENVAS   | Ubuntu Server 22.04 LTS | 4 096 Mo | 3           | 90 Go  | `VLAN-Securite`                  | 192.168.4.10          |
-| CLIENT-DEBIAN | Debian 12               | 1 024 Mo | 1           | 20 Go  | `VLAN-Securite`                  | 192.168.4.11          | de passe de son choix.
+L'installation suit le guide officiel *Greenbone Community Containers* (https://greenbone.github.io/docs/latest/22.4/container/). Les services de Greenbone y tournent chacun dans un conteneur Docker, orchestrés par un fichier `compose.yaml`. Le guide cite Ubuntu 24.04 LTS parmi les distributions prises en charge. Le laboratoire fonctionne néanmoins sous Ubuntu 22.04 LTS.
+
+Toutes les commandes de cette section se lancent en root, et le dossier d'installation est donc `/root/greenbone-community-container`.
+
+```bash
+sudo -i
+```
+
+### Prérequis
+
+Installer les dépendances, puis Docker Engine et le greffon Compose en suivant la documentation officielle de Docker, méthode du dépôt `apt` (https://docs.docker.com/engine/install/ubuntu/).
+
+```bash
+apt install ca-certificates curl gnupg
+```
+
+### Script d'installation
+
+Greenbone fournit un script qui télécharge le fichier `compose.yaml`, récupère les images et démarre les conteneurs.
+
+```bash
+curl -f -O https://greenbone.github.io/docs/latest/_static/setup-and-start-greenbone-community-edition.sh
+chmod u+x setup-and-start-greenbone-community-edition.sh
+./setup-and-start-greenbone-community-edition.sh
+```
+
+Le premier démarrage télécharge les images et charge les flux de données (*feeds*), ce qui prend du temps.
+
+### Mot de passe de l'administrateur
+
+Greenbone crée un utilisateur `admin` avec un mot de passe par défaut. Le remplacer immédiatement.
+
+```bash
+cd /root/greenbone-community-container
+docker compose -f compose.yaml exec -u gvmd gvmd gvmd --user=admin --new-password='<mot_de_passe>'
+```
+
+Remplacer `<mot_de_passe>` par un mot de passe de son choix.
 
 ### Exposition de l'interface web
 
@@ -150,12 +179,12 @@ Les scans sont authentifiés. Chaque cible reçoit un identifiant, qui permet à
 
 | Nom            | Compte utilisé | Machine                                           |
 | -------------- | -------------- | ------------------------------------------------- |
-| `FW_PFSENSE`   | `svc-openvas`  | pfSense, compte décrit dans [[03-pfsense.md]]     |
+| `FW_PFSENSE`   | `svc-openvas`  | pfSense, compte décrit dans [03-pfsense.md](03-pfsense.md)     |
 | `SRV_FICHIERS` | `fichiers`     | SRV-FICHIERS                                      |
 | `SRV_MAIL`     | `srvmail`      | SRV-MAIL                                          |
 | `SRV_OPENVAS`  | `openvas`      | SRV-OPENVAS                                       |
 | `SRV_WEB`      | `web`          | SRV-WEB                                           |
-| `WS-Agent`     | `svc-openvas`  | WS-AGENT, compte décrit dans [[07-ws-agent.md]]   |
+| `WS-Agent`     | `svc-openvas`  | WS-AGENT, compte décrit dans [07-ws-agent.md](07-ws-agent.md)   |
 
 Les comptes des serveurs Ubuntu sont ceux créés à l'installation de chaque système.
 

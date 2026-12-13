@@ -29,7 +29,7 @@ Le nom `VLAN-Securite` reprend la terminologie de l'architecture cible. Dans Vir
 
 | Machine       | Système                 | Mémoire  | Processeurs | Disque | Réseau                                        | Adresse IP                      |
 | ------------- | ----------------------- | -------- | ----------- | ------ | --------------------------------------------- | ------------------------------- |
-| FW-PFSENSE    | pfSense CE 2.8.1        | 1 024 Mo | 1           | 5 Go   | 5 cartes, voir [[03-pfsense.md]] | une par zone                    |
+| FW-PFSENSE    | pfSense CE 2.8.1        | 1 024 Mo | 1           | 5 Go   | 5 cartes, voir [03-pfsense.md](03-pfsense.md) | une par zone                    |
 | SRV-WEB       | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `DMZ`                                         | 192.168.3.10                    |
 | SRV-MAIL      | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `LAN-Serveurs`                                | 192.168.1.20                    |
 | SRV-FICHIERS  | Ubuntu Server 22.04 LTS | 600 Mo   | 1           | 25 Go  | `LAN-Serveurs`                                | 192.168.1.30                    |
@@ -76,7 +76,7 @@ Pour chaque machine du tableau, l'assistant *Nouvelle* demande le nom, l'image d
 
 ### Cartes réseau
 
-Après la création, ouvrir *Configuration > Réseau* et régler l'adaptateur 1 de chaque machine. Les cartes supplémentaires de FW-PFSENSE sont décrites dans [[03-pfsense.md]].
+Après la création, ouvrir *Configuration > Réseau* et régler l'adaptateur 1 de chaque machine. Les cartes supplémentaires de FW-PFSENSE sont décrites dans [03-pfsense.md](03-pfsense.md).
 
 | Paramètre                | Valeur                                                      |
 | ------------------------ | ----------------------------------------------------------- |
@@ -89,4 +89,4 @@ Le nom du réseau interne doit être identique, à la lettre près, sur toutes l
 
 ## Suite
 
-[[02-client-debian.md]] - installation du poste d'administration CLIENT-DEBIAN.
+[02-client-debian.md](02-client-debian.md) - installation du poste d'administration CLIENT-DEBIAN.

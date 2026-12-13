@@ -19,7 +19,7 @@ Le présent fichier décrit l'installation de SRV-WEB, le serveur web de la DMZ.
 
 ## Installation d'Ubuntu Server
 
-Installer Ubuntu Server 22.04 LTS avec les options par défaut. À l'écran *SSH Setup*, cocher *Install OpenSSH server*, pour administrer la machine depuis CLIENT-DEBIAN (règle 6 de `LANSecurite` dans [[03-pfsense.md]]).
+Installer Ubuntu Server 22.04 LTS avec les options par défaut. À l'écran *SSH Setup*, cocher *Install OpenSSH server*, pour administrer la machine depuis CLIENT-DEBIAN (règle 6 de `LANSecurite` dans [03-pfsense.md](03-pfsense.md)).
 
 ## Configuration réseau
 
@@ -135,4 +135,4 @@ Depuis le reste du laboratoire, pfSense limite l'accès à ces services. Les pos
 
 ## Suite
 
-[[05-srv-mail.md]] - installation de SRV-MAIL et de ses services.
+[05-srv-mail.md](05-srv-mail.md) - installation de SRV-MAIL et de ses services.

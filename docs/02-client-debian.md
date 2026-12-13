@@ -54,7 +54,7 @@ ip -4 addr show enp0s3
 ```
 
 > [!NOTE]
-> Pour le premier accès à l'interface web de pfSense, le poste est branché provisoirement sur `LAN-Serveurs`. La démarche est décrite dans [[03-pfsense.md]]. Il revient ensuite sur `VLAN-Securite`.
+> Pour le premier accès à l'interface web de pfSense, le poste est branché provisoirement sur `LAN-Serveurs`. La démarche est décrite dans [03-pfsense.md](03-pfsense.md). Il revient ensuite sur `VLAN-Securite`.
 
 ## Vérification
 
@@ -72,9 +72,9 @@ Le ping vers pfSense ne répond pas, et c'est normal. La règle 4 de `LANSecurit
 | Usage                      | Adresse ou commande                      | Règle pfSense                      |
 | -------------------------- | ---------------------------------------- | ---------------------------------- |
 | Administration de pfSense  | https://192.168.4.1                      | règle 1 de `LANSecurite`           |
-| Interface web de Greenbone | voir [[08-openvas.md]]                   | aucune, même zone que SRV-OPENVAS  |
+| Interface web de Greenbone | voir [08-openvas.md](08-openvas.md)                   | aucune, même zone que SRV-OPENVAS  |
 | SSH vers les serveurs      | `ssh <utilisateur>@<adresse_du_serveur>` | règles 5 et 6 de `LANSecurite`     |
 
 ## Suite
 
-[[03-pfsense.md]] - installation de pfSense, affectation des interfaces, alias et règles de filtrage.
+[03-pfsense.md](03-pfsense.md) - installation de pfSense, affectation des interfaces, alias et règles de filtrage.

@@ -1,6 +1,6 @@
 # 03. Pare-feu pfSense
 
-Le présent fichier décrit la configuration de FW-PFSENSE. La machine relie les quatre zones du laboratoire et filtre tout le trafic entre elles. Les machines virtuelles et les réseaux VirtualBox sont décrits dans [[01-virtualbox.md]].
+Le présent fichier décrit la configuration de FW-PFSENSE. La machine relie les quatre zones du laboratoire et filtre tout le trafic entre elles. Les machines virtuelles et les réseaux VirtualBox sont décrits dans [01-virtualbox.md](01-virtualbox.md).
 
 ## Cartes réseau de la machine
 
@@ -62,7 +62,7 @@ Retirer l'image d'installation avant le redémarrage, dans *Configuration > Stoc
 
 ## Premier accès à l'interface web
 
-À l'installation, pfSense ne crée qu'un seul réseau local, le LAN, sur l'adaptateur 2 (`em1`, réseau interne `LAN-Serveurs`). L'interface web n'est d'abord accessible que depuis ce réseau, grâce à la règle anti-verrouillage. Le premier accès se fait donc depuis CLIENT-DEBIAN ([[02-client-debian.md]]), branché provisoirement sur ce réseau.
+À l'installation, pfSense ne crée qu'un seul réseau local, le LAN, sur l'adaptateur 2 (`em1`, réseau interne `LAN-Serveurs`). L'interface web n'est d'abord accessible que depuis ce réseau, grâce à la règle anti-verrouillage. Le premier accès se fait donc depuis CLIENT-DEBIAN ([02-client-debian.md](02-client-debian.md)), branché provisoirement sur ce réseau.
 
 1. Dans VirtualBox, passer une carte de CLIENT-DEBIAN en *Réseau interne* `LAN-Serveurs`.
 2. Sur CLIENT-DEBIAN, obtenir une adresse de 192.168.1.0/24, par le serveur DHCP du LAN s'il est actif, ou en fixant une adresse libre comme 192.168.1.50/24 avec 192.168.1.1 comme passerelle.
@@ -218,7 +218,7 @@ pfSense signale que le moteur ISC DHCP est en fin de vie et sera retiré d'une v
 
 ## Accès SSH pour OpenVAS
 
-OpenVAS analyse pfSense avec un scan authentifié par SSH, sous le compte `svc-openvas` (voir [[08-openvas.md]]). Deux réglages sont nécessaires dans pfSense.
+OpenVAS analyse pfSense avec un scan authentifié par SSH, sous le compte `svc-openvas` (voir [08-openvas.md](08-openvas.md)). Deux réglages sont nécessaires dans pfSense.
 
 1. Activer le serveur SSH dans *System > Advanced > Admin Access*, section *Secure Shell*.
 2. Créer l'utilisateur `svc-openvas` dans *System > User Manager*, avec le privilège *User - System: Shell account access*, qui autorise la connexion SSH.
@@ -240,4 +240,4 @@ Le trafic entre deux machines d'une même zone ne traverse pas pfSense, d'où la
 
 ## Suite
 
-[[04-srv-web.md]] - installation de SRV-WEB et de ses services.
+[04-srv-web.md](04-srv-web.md) - installation de SRV-WEB et de ses services.

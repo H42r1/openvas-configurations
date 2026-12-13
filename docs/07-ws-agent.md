@@ -16,9 +16,9 @@ Le présent fichier décrit l'installation de WS-AGENT, le poste Windows de la z
 
 ## Installation de Windows
 
-Installer Windows 10 avec un compte local. Aucune configuration réseau n'est nécessaire, puisque le poste reçoit son adresse du serveur DHCP de pfSense, décrit dans [[03-pfsense.md]].
+Installer Windows 10 avec un compte local. Aucune configuration réseau n'est nécessaire, puisque le poste reçoit son adresse du serveur DHCP de pfSense, décrit dans [03-pfsense.md](03-pfsense.md).
 
-L'adresse n'étant pas réservée, elle peut changer. OpenVAS analyse donc tout le sous-réseau 192.168.2.0/24, comme décrit dans [[08-openvas.md]]. La commande suivante affiche l'adresse obtenue.
+L'adresse n'étant pas réservée, elle peut changer. OpenVAS analyse donc tout le sous-réseau 192.168.2.0/24, comme décrit dans [08-openvas.md](08-openvas.md). La commande suivante affiche l'adresse obtenue.
 
 ```powershell
 ipconfig
@@ -103,8 +103,8 @@ Get-NetFirewallRule -DisplayName "OpenVAS*" |
 
 Le service doit être à l'état `Running`. Les quatre règles doivent être actives (`Enabled` à `True`), avec 192.168.4.10 comme adresse distante.
 
-Les identifiants du compte `svc-openvas` se déclarent ensuite dans OpenVAS, comme décrit dans [[08-openvas.md]].
+Les identifiants du compte `svc-openvas` se déclarent ensuite dans OpenVAS, comme décrit dans [08-openvas.md](08-openvas.md).
 
 ## Suite
 
-[[08-openvas.md]] - installation de Greenbone Community Edition sur SRV-OPENVAS.
+[08-openvas.md](08-openvas.md) - installation de Greenbone Community Edition sur SRV-OPENVAS.
